@@ -28,7 +28,7 @@
     "@types/node": "~22.20.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@wxt-dev/auto-icons": "^1.1.2",
+    "@wxt-dev/auto-icons": "^2.0.0",
     "wxt": "^0.21.5"
   }
 }
