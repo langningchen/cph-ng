@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@cph-ng/core": "workspace:*",
-    "@hono/node-server": "^2.1.9",
+    "@hono/node-server": "^2.1.11",
     "commander": "^15.1.0",
-    "hono": "^4.13.19",
+    "hono": "^4.13.23",
     "proper-lockfile": "^4.1.2",
     "socket.io": "^4.8.4"
   },
