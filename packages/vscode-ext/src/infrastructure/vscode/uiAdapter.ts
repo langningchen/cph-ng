@@ -18,6 +18,7 @@
 import { inject, injectable } from 'tsyringe';
 import {
   commands,
+  env,
   FileType,
   MarkdownString,
   type OpenDialogOptions,
@@ -208,6 +209,32 @@ export class UiAdapter implements IUi {
   public openFile(uri: Uri): void {
     this.logger.trace('Opening file', { uri });
     commands.executeCommand('vscode.open', uri, this.settings.basic.showPanel);
+  }
+
+  public async focusWindow(): Promise<void> {
+    if (window.state.focused) return;
+
+    this.logger.trace('Focusing window');
+    try {
+      const focusCommand = 'workbench.action.focusWindow';
+      if ((await commands.getCommands(true)).includes(focusCommand)) {
+        await commands.executeCommand(focusCommand);
+        return;
+      }
+
+      // Older desktop versions focus the window after handling a URL. The empty
+      // ExtensionsWorkbenchService route is handled without opening an editor
+      // or asking permission to run an extension URI handler.
+      const uri = await env.asExternalUri(
+        Uri.from({
+          scheme: env.uriScheme,
+          path: 'extension',
+        }),
+      );
+      if (!(await env.openExternal(uri))) this.logger.warn('Could not focus window');
+    } catch (e) {
+      this.logger.warn('Failed to focus window', e);
+    }
   }
 
   public openChat(topic: string): void {
