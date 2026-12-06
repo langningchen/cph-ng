@@ -64,6 +64,8 @@ export class ImportCompanionProblems {
       return;
     }
 
+    await this.ui.focusWindow();
+
     // Resolve paths using user script
     const workspaceFolders = this.workspace
       .getWorkspaceFolders()

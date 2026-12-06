@@ -70,6 +70,7 @@ export interface IUi {
   chooseFolder(title: string): Promise<string | undefined>;
   input(options: InputOptions): Promise<string | undefined>;
   alert(level: AlertLevel, message: string, ...args: AlertArgs): Promise<string | undefined>;
+  focusWindow(): Promise<void>;
   openFile(uri: Uri): void;
   openChat(topic: string): void;
   openSettings(item: string): void;
