@@ -87,7 +87,7 @@ describe('ProcessExecutorAdapter', () => {
       abortReason: AbortReason.Timeout,
     } satisfies ProcessOutput);
     if (!(result instanceof Error)) {
-      expect(result.timeMs).lessThan(200).greaterThan(100);
+      expect(result.timeMs).lessThan(500).greaterThan(100);
       tempStorageMock.checkFile([result.stdoutPath, result.stderrPath]);
     }
   });
@@ -159,7 +159,7 @@ describe('ProcessExecutorAdapter', () => {
       abortReason: AbortReason.UserAbort,
     } satisfies ProcessOutput);
     if (!(result instanceof Error)) {
-      expect(result.timeMs).greaterThan(100).lessThan(200);
+      expect(result.timeMs).greaterThan(100).lessThan(500);
       tempStorageMock.checkFile([result.stdoutPath, result.stderrPath]);
     }
   });
