@@ -19,8 +19,7 @@ import type { TestcaseId } from './types';
 import type { Verdict } from './verdict';
 
 export type IWebviewTestcaseIo =
-  | { type: 'string'; data: string }
-  | { type: 'file'; path: string; base: string };
+  { type: 'string'; data: string } | { type: 'file'; path: string; base: string };
 
 export interface IWebviewTestcaseResult {
   verdict: Verdict;
