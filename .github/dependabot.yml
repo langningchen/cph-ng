@@ -20,7 +20,9 @@ updates:
       - dependency-name: "@types/vscode"
 
   - package-ecosystem: "github-actions"
-    directory: "/"
+    directories:
+      - "/"
+      - "/.github/actions/setup-node-pnpm"
     schedule:
       interval: "monthly"
     groups:
