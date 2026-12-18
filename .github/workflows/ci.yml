@@ -313,38 +313,39 @@ jobs:
           pnpm -C packages/vscode-ext dlx ovsx publish --no-dependencies -i "$GITHUB_WORKSPACE/dist/cph-ng-$VERSION.vsix"
           echo "::endgroup::"
 
-  publish-chrome:
-    needs: [build, release-github]
-    if: needs.build.outputs.version_changed == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-          submodules: true
-      - name: Setup Node and pnpm
-        uses: ./.github/actions/setup-node-pnpm
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: cph-ng-artifacts
-          path: dist/
-      - name: Check Artifacts
-        run: |
-          echo "::group::Verifying artifacts"
-          ls -lh dist/
-          echo "::endgroup::"
-      - name: Publish Chrome
-        env:
-          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
-          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
-        run: |
-          VERSION="${{ needs.build.outputs.version }}"
-          pnpm -C packages/browser-ext exec wxt submit --chrome-zip ../../dist/cph-ng-submit-$VERSION-chrome.zip
+  # Temporarily disabled until Chrome publishing is re-enabled.
+  # publish-chrome:
+  #   needs: [build, release-github]
+  #   if: needs.build.outputs.version_changed == 'true' && github.ref == 'refs/heads/main'
+  #   runs-on: ubuntu-latest
+  #   environment: production
+  #   steps:
+  #     - name: Checkout
+  #       uses: actions/checkout@v7
+  #       with:
+  #         fetch-depth: 0
+  #         submodules: true
+  #     - name: Setup Node and pnpm
+  #       uses: ./.github/actions/setup-node-pnpm
+  #     - name: Download artifacts
+  #       uses: actions/download-artifact@v8
+  #       with:
+  #         name: cph-ng-artifacts
+  #         path: dist/
+  #     - name: Check Artifacts
+  #       run: |
+  #         echo "::group::Verifying artifacts"
+  #         ls -lh dist/
+  #         echo "::endgroup::"
+  #     - name: Publish Chrome
+  #       env:
+  #         CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+  #         CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+  #         CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+  #         CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+  #       run: |
+  #         VERSION="${{ needs.build.outputs.version }}"
+  #         pnpm -C packages/browser-ext exec wxt submit --chrome-zip ../../dist/cph-ng-submit-$VERSION-chrome.zip
 
   publish-edge:
     needs: [build, release-github]

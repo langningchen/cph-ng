@@ -1,0 +1,112 @@
+name: Monthly Release
+
+on:
+  schedule:
+    # Run at 00:17 UTC on the first day of each month.
+    - cron: '17 0 1 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monthly-release
+  cancel-in-progress: false
+
+jobs:
+  release-pr:
+    if: github.ref == 'refs/heads/main' && github.event.repository.fork == false
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check for unreleased commits in the previous month
+        id: changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r MONTH_START MONTH_END MONTH < <(node <<'NODE'
+          const now = new Date();
+          const year = now.getUTCFullYear();
+          const month = now.getUTCMonth();
+          const start = new Date(Date.UTC(year, month - 1, 1));
+          const end = new Date(Date.UTC(year, month, 1) - 1000);
+          const format = (date) => date.toISOString().replace('.000Z', 'Z');
+          console.log(format(start), format(end), format(start).slice(0, 7));
+          NODE
+          )
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
+          echo "should_release=false" >> "$GITHUB_OUTPUT"
+
+          if [ -z "$(git log HEAD --since-as-filter="$MONTH_START" --until="$MONTH_END" --format=%H -1)" ]; then
+            echo "No commits in $MONTH; skipping the monthly release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          VERSION=$(node -p "require('./.cph-ng-release.json').version")
+          TAG="refs/tags/v$VERSION"
+          if ! git rev-parse --verify "$TAG^{commit}" > /dev/null 2>&1; then
+            echo "::error::Release tag v$VERSION is missing. Complete the existing release first."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$TAG" HEAD; then
+            echo "::error::Release tag v$VERSION is not an ancestor of main."
+            exit 1
+          fi
+
+          if [ -z "$(git log "$TAG..HEAD" --since-as-filter="$MONTH_START" --until="$MONTH_END" --format=%H -1)" ]; then
+            echo "All commits from $MONTH are already released; skipping the monthly release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "should_release=true" >> "$GITHUB_OUTPUT"
+          echo "Preparing a monthly release PR for $MONTH from main." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup Node and pnpm
+        if: steps.changes.outputs.should_release == 'true'
+        uses: ./.github/actions/setup-node-pnpm
+
+      - name: Prepare patch release
+        if: steps.changes.outputs.should_release == 'true'
+        id: version
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '\n' | pnpm bump patch
+          BUMP_COMMIT=$(git rev-parse HEAD)
+          git switch main
+          git merge --ff-only "$BUMP_COMMIT"
+          echo "version=$(node -p "require('./.cph-ng-release.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update release PR
+        if: steps.changes.outputs.should_release == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/monthly-release
+          base: main
+          delete-branch: true
+          draft: true
+          add-paths: |
+            .cph-ng-release.json
+            packages/*/package.json
+            CHANGELOG.md
+          commit-message: 'chore(version): bump version to ${{ steps.version.outputs.version }}'
+          title: 'chore(version): monthly release v${{ steps.version.outputs.version }} (${{ steps.changes.outputs.month }})'
+          body: |
+            Monthly patch release for ${{ steps.changes.outputs.month }}.
+
+            - Bumps all packages to **${{ steps.version.outputs.version }}**.
+            - Updates the release configuration and changelog using `pnpm bump patch`.
+            - Includes changes on `main` since the current release tag.
+
+            Please review the changelog, approve any pending CI workflows, and mark this PR ready for review.
+            Merging it into `main` triggers the existing build and publishing workflow.
