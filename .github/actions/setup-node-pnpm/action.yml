@@ -3,16 +3,21 @@ description: Setup PNPM and Node.js (with pnpm cache), then install dependencies
 inputs:
   node-version:
     description: Node.js version to use
-    default: "26"
+    default: "24"
     required: false
 runs:
   using: composite
   steps:
-    - name: Setup PNPM and Node.js
-      uses: pnpm/setup@v3
+    - name: Setup PNPM
+      uses: pnpm/action-setup@v6
       with:
-        runtime: node@${{ inputs.node-version }}
-        cache: true
+        run_install: false
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: pnpm
 
     - name: Install dependencies
       shell: bash
