@@ -10,8 +10,9 @@ allowBuilds:
   "protobufjs": true
   "sharp": true
   "spawn-sync": true
-updateConfig:
-  ignoreDependencies:
+
+update:
+  ignoredeps:
     - "@types/vscode"
     - "@types/node"
 
