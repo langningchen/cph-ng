@@ -18,12 +18,12 @@
     "@mui/material": "^9.6.0",
     "anser": "^2.4.0",
     "crypto-js": "^4.2.0",
-    "i18next": "^27.2.13",
-    "immer": "^11.2.15",
+    "i18next": "^27.2.16",
+    "immer": "^11.2.26",
     "lodash": "^4.18.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.3",
+    "react-i18next": "^18.0.4",
     "react-textarea-autosize": "^8.5.9",
     "stacktrace-js": "^2.0.2"
   },
@@ -35,7 +35,7 @@
     "copy-webpack-plugin": "^14.0.0",
     "swc-loader": "^0.2.7",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
-    "webpack": "^5.114.0",
-    "webpack-cli": "^7.3.3"
+    "webpack": "^5.114.3",
+    "webpack-cli": "^7.3.4"
   }
 }

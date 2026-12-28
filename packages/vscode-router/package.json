@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@cph-ng/core": "workspace:*",
-    "@hono/node-server": "^2.1.13",
+    "@hono/node-server": "^2.2.0",
     "commander": "^15.1.0",
-    "hono": "^5.0.3",
+    "hono": "^5.0.5",
     "proper-lockfile": "^4.1.2",
     "socket.io": "^4.8.4"
   },
@@ -23,7 +23,7 @@
     "@types/proper-lockfile": "^4.1.4",
     "swc-loader": "^0.2.7",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
-    "webpack": "^5.114.0",
-    "webpack-cli": "^7.3.3"
+    "webpack": "^5.114.3",
+    "webpack-cli": "^7.3.4"
   }
 }
