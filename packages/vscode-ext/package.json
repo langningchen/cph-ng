@@ -762,7 +762,7 @@
     "postinstall": "pnpm generate-settings"
   },
   "devDependencies": {
-    "@swc/core": "^1.16.31",
+    "@swc/core": "^1.16.32",
     "@types/crypto-js": "^4.2.2",
     "@types/lodash": "^4.17.28",
     "@types/node": "~22.20.5",
@@ -786,8 +786,8 @@
     "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "vitest-mock-extended": "^6.0.1",
-    "webpack": "^5.114.0",
-    "webpack-cli": "^7.3.3"
+    "webpack": "^5.114.3",
+    "webpack-cli": "^7.3.4"
   },
   "dependencies": {
     "@cph-ng/core": "workspace:*",
