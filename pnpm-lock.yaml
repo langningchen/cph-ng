@@ -182,7 +182,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  ts-json-schema-generator: b63b7f5dab2b5082a48d72fd514eb220f64d28acb56196a5680c0eb8693bbcf2
+  ts-json-schema-generator: 3f6280a1ec1a9f0dcf82c9f069ddd71049db57e56005ac0afd24a3b3174a5e8c
 
 importers:
 
@@ -430,7 +430,7 @@ importers:
         version: 10.2.1(typescript@7.1.2)
       ts-json-schema-generator:
         specifier: ^3.0.0
-        version: 3.0.0(patch_hash=b63b7f5dab2b5082a48d72fd514eb220f64d28acb56196a5680c0eb8693bbcf2)
+        version: 3.0.0(patch_hash=3f6280a1ec1a9f0dcf82c9f069ddd71049db57e56005ac0afd24a3b3174a5e8c)
       tsconfig-paths-webpack-plugin:
         specifier: ^4.2.0
         version: 4.2.0
@@ -7772,7 +7772,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.2
 
-  ts-json-schema-generator@3.0.0(patch_hash=b63b7f5dab2b5082a48d72fd514eb220f64d28acb56196a5680c0eb8693bbcf2):
+  ts-json-schema-generator@3.0.0(patch_hash=3f6280a1ec1a9f0dcf82c9f069ddd71049db57e56005ac0afd24a3b3174a5e8c):
     dependencies:
       '@types/json-schema': 7.0.15
       json5: 2.2.3
