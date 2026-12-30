@@ -12,7 +12,7 @@ allowBuilds:
   "spawn-sync": true
 
 update:
-  ignoredeps:
+  ignoreDeps:
     - "@types/vscode"
     - "@types/node"
 
